@@ -1,0 +1,103 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="xT1zGkb2A7d0YNBDKMOr">
+    <mxGraphModel dx="1570" dy="616" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;" value="product-service · Class Diagram" vertex="1">
+          <mxGeometry height="30" width="500" x="187" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-2" parent="1" style="swimlane;startSize=40;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=11;" value="«controller»&#xa;ProductController" vertex="1">
+          <mxGeometry height="160" width="220" x="187" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-3" parent="WSzXVlxXWEnAuXb_UbI5-2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=1;fontSize=10;" value="+ createProduct(req, userId): ResponseEntity&#xa;+ getProduct(id): ResponseEntity&#xa;+ updateProduct(id, req, userId): ResponseEntity&#xa;+ deleteProduct(id, userId): ResponseEntity&#xa;+ listByCategory(cat, page): ResponseEntity&#xa;+ listBySeller(userId, page): ResponseEntity" vertex="1">
+          <mxGeometry height="120" width="220" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-4" parent="1" style="swimlane;startSize=40;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=11;" value="«service»&#xa;ProductService" vertex="1">
+          <mxGeometry height="160" width="240" x="447" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-5" parent="WSzXVlxXWEnAuXb_UbI5-4" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=1;fontSize=10;" value="+ createProduct(req, sellerId): ProductResponse&#xa;+ getProduct(id): ProductResponse&#xa;+ updateProduct(id, req, sellerId): ProductResponse&#xa;+ deleteProduct(id, sellerId): void&#xa;+ listByCategory(cat, page): PagedResponse&#xa;+ listBySeller(sellerId, page): PagedResponse" vertex="1">
+          <mxGeometry height="120" width="240" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-6" parent="1" style="swimlane;startSize=40;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=11;" value="«repository»&#xa;ProductRepository" vertex="1">
+          <mxGeometry height="140" width="240" x="727" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-7" parent="WSzXVlxXWEnAuXb_UbI5-6" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=1;fontSize=10;" value="+ findByIdAndIsActiveTrue(id): Optional&lt;Product&gt;&#xa;+ findByCategoryAndIsActiveTrue(cat, page): Page&#xa;+ findBySellerIdWithPagination(id, page): Page&#xa;+ countBySellerIdAndIsActiveTrue(id): Long&#xa;+ save(product): Product" vertex="1">
+          <mxGeometry height="100" width="240" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-8" parent="1" style="swimlane;startSize=40;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" value="«entity»&#xa;Product" vertex="1">
+          <mxGeometry height="200" width="240" x="727" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-9" parent="WSzXVlxXWEnAuXb_UbI5-8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=1;fontSize=10;" value="- id: UUID&#xa;- name: String&#xa;- description: String&#xa;- price: Long (kobo)&#xa;- currency: String&#xa;- category: ProductCategory&#xa;- sellerId: UUID&#xa;- imageUrls: List&lt;String&gt;&#xa;- tags: List&lt;String&gt;&#xa;- isActive: Boolean&#xa;- createdAt: LocalDateTime&#xa;- updatedAt: LocalDateTime" vertex="1">
+          <mxGeometry height="160" width="240" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-10" parent="1" style="swimlane;startSize=40;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;" value="«enum»&#xa;ProductCategory" vertex="1">
+          <mxGeometry height="160" width="180" x="1007" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-11" parent="WSzXVlxXWEnAuXb_UbI5-10" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=1;fontSize=10;" value="ELECTRONICS&#xa;FOOTWEAR&#xa;CLOTHING&#xa;FOOD_BEVERAGE&#xa;HOME_APPLIANCES&#xa;BEAUTY_HEALTH&#xa;SPORTS&#xa;BOOKS&#xa;AUTOMOTIVE&#xa;TOYS&#xa;OTHERS" vertex="1">
+          <mxGeometry height="120" width="180" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-12" parent="1" style="swimlane;startSize=40;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;" value="«dto»&#xa;CreateProductRequest" vertex="1">
+          <mxGeometry height="120" width="220" x="187" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-13" parent="WSzXVlxXWEnAuXb_UbI5-12" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=1;fontSize=10;" value="- name: String&#xa;- description: String&#xa;- price: Long&#xa;- currency: String&#xa;- category: ProductCategory&#xa;- imageUrls: List&lt;String&gt;&#xa;- tags: List&lt;String&gt;" vertex="1">
+          <mxGeometry height="80" width="220" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-14" parent="1" style="swimlane;startSize=40;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;" value="«dto»&#xa;ProductResponse" vertex="1">
+          <mxGeometry height="120" width="220" x="447" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-15" parent="WSzXVlxXWEnAuXb_UbI5-14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=1;fontSize=10;" value="- id: UUID&#xa;- name: String&#xa;- price: Long (kobo)&#xa;- currency: String&#xa;- category: ProductCategory&#xa;- sellerId: UUID&#xa;- isActive: Boolean&#xa;- createdAt / updatedAt" vertex="1">
+          <mxGeometry height="80" width="220" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-16" parent="1" style="swimlane;startSize=40;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;" value="«dto»&#xa;PagedResponse&lt;T&gt;" vertex="1">
+          <mxGeometry height="100" width="220" x="187" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-17" parent="WSzXVlxXWEnAuXb_UbI5-16" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=1;fontSize=10;" value="- data: List&lt;T&gt;&#xa;- page: int&#xa;- pageSize: int&#xa;- totalPages: int&#xa;- totalElements: long" vertex="1">
+          <mxGeometry height="60" width="220" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-18" parent="1" style="swimlane;startSize=40;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;" value="«exception»&#xa;ProductNotFoundException" vertex="1">
+          <mxGeometry height="80" width="220" x="447" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-19" parent="WSzXVlxXWEnAuXb_UbI5-18" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=1;fontSize=10;" value="Thrown when product ID not found or isActive=false → HTTP 404" vertex="1">
+          <mxGeometry height="40" width="220" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-20" parent="1" style="swimlane;startSize=40;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;" value="«exception»&#xa;SellerOwnershipException" vertex="1">
+          <mxGeometry height="80" width="220" x="707" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-21" parent="WSzXVlxXWEnAuXb_UbI5-20" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=1;fontSize=10;" value="Thrown when seller attempts to mutate another&#39;s product → HTTP 403" vertex="1">
+          <mxGeometry height="40" width="220" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-22" parent="1" style="swimlane;startSize=40;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;" value="«advice»&#xa;GlobalExceptionHandler" vertex="1">
+          <mxGeometry height="80" width="220" x="567" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-23" parent="WSzXVlxXWEnAuXb_UbI5-22" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=1;fontSize=10;" value="@RestControllerAdvice&#xa;+ handleProductNotFound(): ErrorResponse&#xa;+ handleSellerOwnership(): ErrorResponse" vertex="1">
+          <mxGeometry height="40" width="220" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-24" edge="1" parent="1" source="WSzXVlxXWEnAuXb_UbI5-2" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;" target="WSzXVlxXWEnAuXb_UbI5-4" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-25" edge="1" parent="1" source="WSzXVlxXWEnAuXb_UbI5-4" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;" target="WSzXVlxXWEnAuXb_UbI5-6" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-26" edge="1" parent="1" source="WSzXVlxXWEnAuXb_UbI5-6" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;" target="WSzXVlxXWEnAuXb_UbI5-8" value="manages">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-27" edge="1" parent="1" source="WSzXVlxXWEnAuXb_UbI5-8" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;" target="WSzXVlxXWEnAuXb_UbI5-10" value="has">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-28" edge="1" parent="1" source="WSzXVlxXWEnAuXb_UbI5-2" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;" target="WSzXVlxXWEnAuXb_UbI5-12" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-29" edge="1" parent="1" source="WSzXVlxXWEnAuXb_UbI5-2" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;" target="WSzXVlxXWEnAuXb_UbI5-14" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-30" edge="1" parent="1" source="WSzXVlxXWEnAuXb_UbI5-22" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;" target="WSzXVlxXWEnAuXb_UbI5-18" value="catches">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WSzXVlxXWEnAuXb_UbI5-31" edge="1" parent="1" source="WSzXVlxXWEnAuXb_UbI5-22" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;" target="WSzXVlxXWEnAuXb_UbI5-20" value="catches">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
